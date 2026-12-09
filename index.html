@@ -9,28 +9,67 @@
 <meta property="og:title" content="Piórnik – dziennik szkolny na iPhone’a">
 <meta property="og:description" content="Wiadomości, plan lekcji, sprawdziany, oceny i e-usprawiedliwienia w jednej aplikacji. Bez reklam i bez własnego serwera.">
 <meta property="og:image" content="icon.png">
-<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="theme-color" content="#f6f7fb">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<script>
+(function(){
+  var s=null;
+  try{var v=localStorage.getItem("piornik-theme");if(v==="light"||v==="dark")s=v;}catch(e){}
+  var d=s==="dark"||(s===null&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=d?"dark":"light";
+  var m=document.getElementById("theme-color");
+  if(m)m.setAttribute("content",d?"#0d0f14":"#f6f7fb");
+})();
+</script>
 <style>
 :root{
+  color-scheme:light;
   --bg:#f6f7fb; --surface:#ffffff; --surface-2:#eef1f7;
   --text:#11131a; --text-2:#5b6173; --line:#e1e5ee;
-  --accent:#0a6cff; --accent-soft:#e3eeff; --accent-text:#0057d9;
+  --accent:#0a6cff; --accent-btn:#1a5fd6; --accent-btn-hover:#154db3; --accent-btn-shadow:rgba(18,56,133,.32); --accent-soft:#e3eeff; --accent-text:#0057d9;
   --ok:#1f9d55; --ok-soft:#e2f5ea; --warn:#b26a00; --warn-soft:#fff2db;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -12px rgba(16,24,40,.18);
+  --toggle-track:var(--surface-2); --toggle-thumb:var(--surface);
+  --thumb-shadow:0 1px 2px rgba(16,24,40,.14),0 0 0 1px rgba(16,24,40,.05);
   --r-card:20px; --r-ctl:12px;
   --max:1120px;
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
     --bg:#0d0f14; --surface:#161922; --surface-2:#1e222d;
     --text:#f2f4f8; --text-2:#9aa1b2; --line:#272c38;
-    --accent:#3d8bff; --accent-soft:#16264a; --accent-text:#7fb0ff;
+    --accent:#3d8bff; --accent-btn:#2d6ee0; --accent-btn-hover:#3578eb; --accent-btn-shadow:rgba(8,20,56,.45); --accent-soft:#16264a; --accent-text:#7fb0ff;
     --ok:#3ccf7a; --ok-soft:#12301f; --warn:#f0a43a; --warn-soft:#33260f;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);
+    --toggle-track:#141720; --toggle-thumb:#2c3242;
+    --thumb-shadow:0 1px 3px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.10) inset;
   }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d0f14; --surface:#161922; --surface-2:#1e222d;
+  --text:#f2f4f8; --text-2:#9aa1b2; --line:#272c38;
+  --accent:#3d8bff; --accent-btn:#2d6ee0; --accent-btn-hover:#3578eb; --accent-btn-shadow:rgba(8,20,56,.45); --accent-soft:#16264a; --accent-text:#7fb0ff;
+  --ok:#3ccf7a; --ok-soft:#12301f; --warn:#f0a43a; --warn-soft:#33260f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);
+  --toggle-track:#141720; --toggle-thumb:#2c3242;
+  --thumb-shadow:0 1px 3px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.10) inset;
+}
+.theme-switching,
+.theme-switching body,
+.theme-switching .nav,
+.theme-switching .alt,
+.theme-switching .feat,
+.theme-switching .frame,
+.theme-switching .spec,
+.theme-switching details,
+.theme-switching .extras li,
+.theme-switching .btn,
+.theme-switching .store-btn,
+.theme-switching footer{
+  transition:background-color .22s cubic-bezier(.22,1,.36,1),color .22s cubic-bezier(.22,1,.36,1),border-color .22s cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -41,8 +80,9 @@ a{color:var(--accent-text)}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 section{padding:88px 0}
+section[id]{scroll-margin-top:60px}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h1{font-size:clamp(38px,6vw,64px);font-weight:650;letter-spacing:-.025em}
 h2{font-size:clamp(28px,4vw,42px);font-weight:750}
 h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .eyebrow{display:inline-block;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin-bottom:14px}
@@ -59,31 +99,80 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{color:var(--text-2);text-decoration:none;font-size:15px}
 .nav ul a:hover{color:var(--text)}
-@media (max-width:760px){.nav ul{display:none}}
+.nav ul a:focus-visible,.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* theme switcher (light / dark segmented control) */
+.theme-toggle{--theme-idx:0;position:relative;display:inline-grid;grid-template-columns:repeat(2,1fr);align-items:center;padding:3px;border-radius:999px;background:var(--toggle-track);border:1px solid var(--line);flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle{--theme-idx:1}}
+:root[data-theme="light"] .theme-toggle{--theme-idx:0}
+:root[data-theme="dark"] .theme-toggle{--theme-idx:1}
+.theme-toggle::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 2);border-radius:999px;background:var(--toggle-thumb);box-shadow:var(--thumb-shadow);transform:translateX(calc(var(--theme-idx) * 100%));transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.theme-opt{position:relative;z-index:1;appearance:none;border:0;background:transparent;color:var(--text-2);width:34px;height:28px;padding:0;margin:0;border-radius:999px;display:grid;place-items:center;cursor:pointer;transition:color .18s cubic-bezier(.22,1,.36,1)}
+.theme-opt::after{content:"";position:absolute;inset:-6px -2px}
+.theme-opt:hover{color:var(--text)}
+.theme-opt[aria-checked="true"]{color:var(--text)}
+.theme-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-opt svg{width:15px;height:15px;display:block}
+@media (max-width:760px){
+  .nav .wrap{gap:16px}
+  .nav ul{display:none}
+  .theme-toggle{margin-left:auto}
+  .theme-opt{width:38px;height:32px}
+  .theme-opt svg{width:16px;height:16px}
+}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{filter:brightness(1.07)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background-color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--accent-btn);color:#fff;box-shadow:0 10px 24px -10px var(--accent-btn-shadow)}
+.btn-primary:hover{background:var(--accent-btn-hover)}
 .btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface)}
-.btn svg{width:20px;height:20px}
+.btn-ghost:hover{background:var(--surface-2);border-color:color-mix(in srgb,var(--text) 18%,var(--line))}
+.btn svg{width:18px;height:18px;flex:none}
+.hero-actions{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .note{font-size:14px;color:var(--text-2);margin-top:14px}
 
 /* hero */
-.hero{padding:72px 0 40px;overflow:hidden}
+.hero{padding:clamp(28px,4.5vh,52px) 0 36px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phone-col{order:2}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:32px}.phone-col{order:2}}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
-.pills li{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
-.pills li b{color:var(--text);font-weight:600}
+
+/* store badges */
+.stores{display:flex;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.store-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:7px 16px;border-radius:12px;background:#11131a;color:#fff;border:1px solid rgba(17,19,26,.12);box-shadow:0 1px 2px rgba(16,24,40,.08),0 4px 12px -4px rgba(16,24,40,.18);text-decoration:none;transition:background-color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1)}
+.store-btn:hover{background:#1d212e;border-color:rgba(255,255,255,.18);box-shadow:0 8px 20px -6px rgba(16,24,40,.28)}
+.store-btn:active{transform:scale(.98);box-shadow:0 2px 6px -2px rgba(16,24,40,.2)}
+.store-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.store-btn svg{width:22px;height:22px;flex:none}
+.store-btn .txt{display:flex;flex-direction:column;line-height:1.15}
+.store-btn .sub{font-size:10.5px;font-weight:500;opacity:.78;letter-spacing:.01em}
+.store-btn .name{font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .store-btn{background:#191d28;border-color:#343b4e;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  :root:not([data-theme="light"]) .store-btn:hover{background:#23293a;border-color:#4b5570;box-shadow:0 8px 24px -8px rgba(0,0,0,.65)}
+}
+:root[data-theme="dark"] .store-btn{background:#191d28;border-color:#343b4e;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .store-btn:hover{background:#23293a;border-color:#4b5570;box-shadow:0 8px 24px -8px rgba(0,0,0,.65)}
+@media (max-width:420px){
+  .stores{gap:10px}
+  .store-btn{padding:9px 14px;gap:9px}
+  .store-btn .name{font-size:15px}
+}
 
 /* phone with a real screenshot */
 .phone-col{display:flex;justify-content:center;position:relative}
 .phone-col::before{content:"";position:absolute;inset:8% -10% 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 28%,transparent),transparent);filter:blur(30px);z-index:0}
-.phone{position:relative;z-index:1;width:300px;max-width:82vw;aspect-ratio:9/19.3;border-radius:46px;background:#0b0c10;padding:11px;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset}
-.screen-img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px}
+.phone{position:relative;z-index:1;width:min(300px,82vw);aspect-ratio:659/1358;filter:drop-shadow(0 18px 34px rgba(16,24,40,.22)) drop-shadow(0 2px 6px rgba(16,24,40,.10))}
+.phone picture{display:block;width:100%;height:100%}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .phone{filter:drop-shadow(0 22px 44px rgba(0,0,0,.62)) drop-shadow(0 2px 8px rgba(0,0,0,.38))}
+}
+:root[data-theme="dark"] .phone{filter:drop-shadow(0 22px 44px rgba(0,0,0,.62)) drop-shadow(0 2px 8px rgba(0,0,0,.38))}
+@media (min-width:901px){.phone{width:clamp(220px,calc((100svh - 148px) * 659 / 1358),300px)}}
+.screen-img{width:100%;height:100%;display:block}
 
 .footnote{font-size:13px;color:var(--text-2);margin-top:14px;max-width:62em}
 
@@ -102,41 +191,49 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 @media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.shots{grid-template-columns:1fr}}
 .shot{margin:0}
-.frame{background:var(--surface-2);border:1px solid var(--line);border-radius:28px;padding:8px;box-shadow:var(--shadow);max-width:300px;margin:0 auto}
-.frame img{width:100%;border-radius:21px;aspect-ratio:1179/2556;object-fit:cover;object-position:top;background:var(--surface)}
+.frame{max-width:292px;margin:0 auto;filter:drop-shadow(0 16px 28px rgba(16,24,40,.16)) drop-shadow(0 2px 6px rgba(16,24,40,.08))}
+.frame picture{display:block}
+.frame img{width:100%;height:auto;aspect-ratio:659/1358;display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .frame{filter:drop-shadow(0 20px 36px rgba(0,0,0,.55)) drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+}
+:root[data-theme="dark"] .frame{filter:drop-shadow(0 20px 36px rgba(0,0,0,.55)) drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .shot figcaption{text-align:center;margin-top:14px}
 .shot figcaption p{margin:4px 0 0;color:var(--text-2);font-size:15px}
 .extras{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .extras li{font-size:15px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
 .extras b{color:var(--text);font-weight:600}
 
-/* honest section */
+/* alternating section surface */
 .alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-@media (max-width:860px){.two{grid-template-columns:1fr;gap:28px}}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.list li:last-child{border-bottom:0}
-.list .mk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
-.list .mk.go{background:var(--accent-soft);color:var(--accent-text)}
-.list b{font-weight:600}
-.list span.d{display:block;font-size:15px;color:var(--text-2)}
-.callout{border-radius:var(--r-card);background:var(--accent-soft);padding:24px 26px;margin-top:28px}
-.callout p{margin:0}
 
 /* privacy */
-.flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:34px 20px;margin-bottom:28px}
-.node{text-align:center;min-width:150px}
-.node .box{width:64px;height:64px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text)}
-.node .box svg{width:30px;height:30px}
-.node b{display:block}
-.node span{font-size:14px;color:var(--text-2)}
-.link{flex:0 1 200px;text-align:center;font-size:13px;color:var(--text-2);padding:0 8px 26px}
-.link hr{border:0;border-top:2px dashed var(--line);margin:6px 0}
-.node.nope{opacity:.55}
-.node.nope .box{background:var(--surface-2);color:var(--text-2);position:relative}
-.node.nope .box::after{content:"";position:absolute;width:76px;height:3px;background:#ff3b30;border-radius:2px;transform:rotate(-40deg)}
-@media (max-width:700px){.link{flex-basis:100%;padding:8px 0}.link hr{display:none}}
+.flow{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;background:#071638;color:#f2f6ff;border-radius:var(--r-card);padding:48px clamp(24px,10vw,140px);margin-bottom:28px;box-shadow:var(--shadow);border:1px solid transparent}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .flow{border-color:rgba(127,176,255,.18)}
+}
+:root[data-theme="dark"] .flow{border-color:rgba(127,176,255,.18)}
+.flow::before{content:"";position:absolute;inset:-60% -10% auto auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(26,123,255,.28),transparent);pointer-events:none}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:128px}
+.node .box{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset;color:#f2f6ff}
+.node .box svg{width:32px;height:32px}
+.node b{display:block;font-weight:600}
+.wire{position:relative;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,203,46,.9),rgba(255,255,255,.15))}
+.wire span{position:absolute;left:50%;top:-32px;transform:translateX(-50%);font-size:14px;color:#b0c0e4;white-space:nowrap}
+.wire i{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:#ffcb2e;box-shadow:0 0 14px #ffcb2e;animation:packet 2.8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes packet{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr;justify-items:center;gap:52px;padding:40px 24px}
+  .wire{width:2px;height:60px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,203,46,.9),rgba(255,255,255,.15))}
+  .wire span{top:50%;left:18px;transform:translateY(-50%)}
+  .wire i{left:-4px;animation-name:packet-v}
+}
+@keyframes packet-v{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .store-btn,.theme-toggle::before,.theme-opt,.theme-switching,.theme-switching *{transition:none!important}
+  .store-btn:active{transform:none}
+  .wire i{display:none}
+}
 .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media (max-width:760px){.specs{grid-template-columns:1fr}}
 .spec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
@@ -158,23 +255,43 @@ details p{margin:0 0 18px;color:var(--text-2)}
 .final .ctas{justify-content:center}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:14px;color:var(--text-2)}
 footer p{margin:6px 0;max-width:70em}
-.draft{background:var(--warn-soft);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:9px 16px}
 .todo{outline:2px dashed #ff9f0a;outline-offset:2px;border-radius:6px}
+
+/* temporary store modal */
+.modal{width:min(420px,calc(100% - 32px));padding:28px 26px 24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);color:var(--text);box-shadow:var(--shadow);text-align:center}
+.modal::backdrop{background:rgba(7,12,24,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[open]{animation:modal-in .18s cubic-bezier(.22,1,.36,1)}
+@keyframes modal-in{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.modal-close:hover{background:var(--surface-2);color:var(--text)}
+.modal-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modal-icon{width:52px;height:52px;border-radius:14px;margin:0 auto 14px;box-shadow:var(--shadow)}
+.modal h3{font-size:21px;font-weight:700;margin:0}
+.modal p{margin:10px 0 0;color:var(--text-2);font-size:15.5px;line-height:1.5}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.modal-actions .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.modal[open]{animation:none}}
 </style>
 </head>
 <body>
-
-<div class="draft" role="note">Wersja robocza. Piórnik nie jest jeszcze opublikowany: przed publikacją pytamy o zgodę Librus Sp. z o.o.</div>
 
 <nav class="nav" aria-label="Główna nawigacja">
   <div class="wrap">
     <a class="brand" href="#"><img src="icon.png" alt="">Piórnik</a>
     <ul>
       <li><a href="#funkcje">Funkcje</a></li>
-      <li><a href="#z-librusem">Z Librusem</a></li>
       <li><a href="#prywatnosc">Prywatność</a></li>
       <li><a href="#faq">Pytania</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
     </ul>
+    <div class="theme-toggle" role="radiogroup" aria-label="Motyw strony">
+      <button type="button" class="theme-opt" role="radio" aria-checked="true" aria-label="Motyw jasny" title="Jasny" data-theme-value="light" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button type="button" class="theme-opt" role="radio" aria-checked="false" aria-label="Motyw ciemny" title="Ciemny" data-theme-value="dark" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -182,23 +299,32 @@ footer p{margin:6px 0;max-width:70em}
   <div class="wrap">
     <div>
       <span class="eyebrow">Dla rodziców korzystających z Librus Synergia</span>
-      <h1>Szkoła dziecka w telefonie.</h1>
-      <p class="lead">Piórnik to aplikacja na iPhone’a do codziennego sprawdzania dziennika: wiadomości od nauczycieli, plan lekcji z zastępstwami, sprawdziany, zadania domowe, oceny i nieobecności do usprawiedliwienia. Logujesz się tymi samymi danymi do Synergii, które dała Ci szkoła.</p>
-      <ul class="pills">
-        <li><b>Bezpłatna</b>, bez reklam</li>
-        <li><b>Bez własnego serwera</b></li>
-        <li><b>Kilkoro dzieci</b> w jednej aplikacji</li>
-        <li>Natywna aplikacja <b>iOS</b></li>
-      </ul>
+      <h1>Szkoła dziecka w jednym spojrzeniu.</h1>
+      <p class="lead">Widok na dziś, wiadomości, kalendarz, łatwe wyszukiwanie. Bez reklam i bez własnego serwera. Logujesz się kontem Synergii.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#funkcje">Zobacz, jak działa
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg>
+        </a>
+        <div class="stores">
+          <a class="store-btn" href="#app-store" data-store="App Store" aria-label="Pobierz w App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <span class="txt"><span class="sub">Pobierz w</span><span class="name">App Store</span></span>
+          </a>
+          <a class="store-btn" href="#google-play" data-store="Google Play" aria-label="Pobierz z Google Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gp-icon"><path d="M4.7 2.2 20.2 10.9c1 .5 1 1.7 0 2.2L4.7 21.8c-.9.5-1.7-.1-1.7-1.1V3.3c0-1 .8-1.6 1.7-1.1z"/></clipPath></defs><g clip-path="url(#gp-icon)"><path fill="#4285F4" d="M2 .7 13.3 12 2 23.3z"/><path fill="#34A853" d="M2 .7h16v6.6L13.3 12z"/><path fill="#EA4335" d="M2 23.3 13.3 12 18 16.7v6.6z"/><path fill="#FBBC04" d="M13.3 12 18 7.3 22 12l-4 4.7z"/></g></svg>
+            <span class="txt"><span class="sub">Pobierz z</span><span class="name">Google Play</span></span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="phone-col" aria-hidden="true">
-      <div class="phone"><img class="screen-img" src="screens/dzis.png" alt=""></div>
+      <div class="phone"><picture><source srcset="screens/dark/framed/dzis.png" media="(prefers-color-scheme: dark)"><img class="screen-img" src="screens/light/framed/dzis.png" width="659" height="1358" alt=""></picture></div>
     </div>
   </div>
 </header>
 
-<section id="funkcje">
+<section id="funkcje" class="alt">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Funkcje</span>
@@ -206,27 +332,27 @@ footer p{margin:6px 0;max-width:70em}
     </div>
     <div class="shots">
       <figure class="shot">
-        <div class="frame"><img src="screens/dzis.png" alt="Ekran Dziś: sprawy do załatwienia, nowości od wczoraj i plan dnia" loading="lazy"></div>
+        <div class="frame"><picture><source srcset="screens/dark/framed/dzis.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/dzis.png" width="659" height="1358" alt="Ekran Dziś: sprawy do załatwienia, nowości od wczoraj i plan dnia" loading="lazy"></picture></div>
         <figcaption><h3>Dziś</h3><p>Nowości od wczoraj, sprawy do załatwienia i plan dnia z zastępstwami.</p></figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="screens/wiadomosci.png" alt="Skrzynka wiadomości z wątkami" loading="lazy"></div>
+        <div class="frame"><picture><source srcset="screens/dark/framed/wiadomosci.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/wiadomosci.png" width="659" height="1358" alt="Skrzynka wiadomości z wątkami" loading="lazy"></picture></div>
         <figcaption><h3>Wiadomości</h3><p>Wątki, odpowiedzi, szkice, etykiety, kosz i załączniki.</p></figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="screens/kalendarz.png" alt="Kalendarz: tydzień z lekcjami, sprawdzianami i zadaniami" loading="lazy"></div>
+        <div class="frame"><picture><source srcset="screens/dark/framed/kalendarz.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/kalendarz.png" width="659" height="1358" alt="Kalendarz: tydzień z lekcjami, sprawdzianami i zadaniami" loading="lazy"></picture></div>
         <figcaption><h3>Kalendarz</h3><p>Lekcje, sprawdziany i zadania domowe w widoku dnia, tygodnia lub miesiąca.</p></figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="screens/oceny.png" alt="Oceny z przedmiotów ze średnimi" loading="lazy"></div>
+        <div class="frame"><picture><source srcset="screens/dark/framed/oceny.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/oceny.png" width="659" height="1358" alt="Oceny z przedmiotów ze średnimi" loading="lazy"></picture></div>
         <figcaption><h3>Oceny</h3><p>Oceny z każdego przedmiotu, nowe oznaczone kropką.</p></figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="screens/usprawiedliw.png" alt="Formularz e-usprawiedliwienia" loading="lazy"></div>
+        <div class="frame"><picture><source srcset="screens/dark/framed/usprawiedliw.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/usprawiedliw.png" width="659" height="1358" alt="Formularz e-usprawiedliwienia" loading="lazy"></picture></div>
         <figcaption><h3>E-usprawiedliwienia</h3><p>Zaznaczasz dni, wpisujesz treść i wysyłasz.</p></figcaption>
       </figure>
       <figure class="shot">
-        <div class="frame"><img src="screens/dzieci.png" alt="Wybór dziecka: dwoje dzieci, przy jednym 3 nowe" loading="lazy"></div>
+        <div class="frame"><picture><source srcset="screens/dark/framed/dzieci.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/dzieci.png" width="659" height="1358" alt="Wybór dziecka: dwoje dzieci, przy jednym 3 nowe" loading="lazy"></picture></div>
         <figcaption><h3>Kilkoro dzieci</h3><p>Każde dziecko ze swoim loginem, przełączane jednym dotknięciem.</p></figcaption>
       </figure>
     </div>
@@ -239,27 +365,6 @@ footer p{margin:6px 0;max-width:70em}
   </div>
 </section>
 
-<section id="z-librusem" class="alt">
-  <div class="wrap two">
-    <div>
-      <span class="eyebrow">Piórnik i Librus</span>
-      <h2>Uzupełnienie, nie zamiennik.</h2>
-      <p class="lead">Piórnik skupia się na tym, co rodzic sprawdza codziennie. Aplikacja Librus i serwis Synergia oferują znacznie więcej i pozostają podstawowym narzędziem szkoły. Obie aplikacje mogą działać obok siebie na tych samych kontach.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:6px">W tych sprawach korzystaj z Librusa</h3>
-      <ul class="list">
-        <li><span class="mk go">↗</span><div><b>Własne wydarzenia i przypomnienia w kalendarzu</b><span class="d">z powtarzaniem i przypomnieniami; w Piórniku kalendarz pokazuje dane ze szkoły.</span></div></li>
-        <li><span class="mk go">↗</span><div><b>Natychmiastowe powiadomienia push i Centrum Powiadomień</b><span class="d">Piórnik sprawdza nowości najwyżej raz na godzinę.</span></div></li>
-        <li><span class="mk go">↗</span><div><b>Dodatkowe warstwy kalendarza</b><span class="d">zaplanowane lekcje, posiłki, ramowy plan dnia, nieobecności nauczycieli, nauczanie indywidualne i zindywidualizowana ścieżka kształcenia.</span></div></li>
-        <li><span class="mk go">↗</span><div><b>Dołączanie plików</b><span class="d">do wysyłanych wiadomości i e-usprawiedliwień.</span></div></li>
-        <li><span class="mk go">↗</span><div><b>Moje cele, zdjęcia do legitymacji, Strefa wiedzy</b><span class="d">moduły dostępne w aplikacji Librus.</span></div></li>
-        <li><span class="mk go">↗</span><div><b>Konto LIBRUS i usługi z nim związane</b><span class="d">Piórnik loguje się wyłącznie danymi do Synergii.</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section id="prywatnosc">
   <div class="wrap">
     <div class="section-head">
@@ -268,12 +373,10 @@ footer p{margin:6px 0;max-width:70em}
       <p class="lead">Piórnik nie ma własnego serwera. Autor aplikacji nie zbiera, nie przechowuje i nie widzi Twoich danych, haseł ani wiadomości.</p>
     </div>
 
-    <div class="flow" role="img" aria-label="Schemat: iPhone łączy się bezpośrednio z serwerami Librus przez HTTPS. Serwer Piórnika nie istnieje.">
-      <div class="node"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><b>Twój iPhone</b><span>Piórnik + hasło w pęku kluczy</span></div>
-      <div class="link">bezpośrednio, HTTPS<hr></div>
-      <div class="node"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><b>Librus Synergia</b><span>ten sam serwis co w przeglądarce</span></div>
-      <div class="link">brak<hr></div>
-      <div class="node nope"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><b>Serwer Piórnika</b><span>nie istnieje</span></div>
+    <div class="flow" role="img" aria-label="Schemat: Twój iPhone łączy się bezpośrednio z serwerami Librus Synergia przez HTTPS.">
+      <div class="node"><div class="box"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="16" height="28" rx="4"/><path d="M15 27h4"/></svg></div><b>Twój iPhone</b></div>
+      <div class="wire"><span>bezpośrednio, HTTPS</span><i></i></div>
+      <div class="node"><div class="box"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l13-8 13 8"/><path d="M7 14v13h20V14M12 27v-7h10v7"/></svg></div><b>Librus Synergia</b></div>
     </div>
 
     <div class="specs">
@@ -306,7 +409,7 @@ footer p{margin:6px 0;max-width:70em}
       <h2>Najczęstsze pytania</h2>
     </div>
     <details><summary>Czy Piórnik to aplikacja firmy Librus?</summary><p>Nie. Piórnik to niezależny projekt, niepowiązany z Librus Sp. z o.o. Logujesz się w nim danymi do Synergii, które dostałeś ze szkoły.</p></details>
-    <details><summary>Ile kosztuje?</summary><p>Nic. Piórnik jest bezpłatny, nie ma reklam ani płatności w aplikacji. Nie ma też własnego serwera, więc nie generuje kosztów, które trzeba by komuś przerzucić.</p></details>
+    <details><summary>Ile kosztuje?</summary><p>Nic. Piórnik jest bezpłatny, nie ma reklam ani płatności w aplikacji. Nie ma własnego serwera.</p></details>
     <details><summary>Czy moje hasło jest bezpieczne?</summary><p>Hasło trafia tylko do pęku kluczy iOS na Twoim telefonie i jest wysyłane wyłącznie do Librusa podczas logowania. Autor aplikacji nie ma do niego dostępu.</p></details>
     <details><summary>Czy muszę odinstalować aplikację Librus?</summary><p>Nie. Obie aplikacje mogą działać obok siebie. Część funkcji, np. własne wydarzenia w kalendarzu czy natychmiastowe powiadomienia, znajdziesz tylko w aplikacji Librus.</p></details>
     <details><summary>Mam dwoje dzieci w szkole. Czy to zadziała?</summary><p>Tak. Dodajesz każde dziecko jego loginem do Synergii i przełączasz się między nimi jednym dotknięciem.</p></details>
@@ -314,14 +417,25 @@ footer p{margin:6px 0;max-width:70em}
   </div>
 </section>
 
-<section class="final">
+<section id="kontakt" class="final">
   <div class="wrap">
     <img class="icon" src="icon.png" alt="Ikona aplikacji Piórnik">
-    <h2>Piórnik obok Librusa.</h2>
-    <p class="lead" style="margin-left:auto;margin-right:auto">Na co dzień szybki podgląd w Piórniku, a do pozostałych spraw aplikacja Librus i Synergia.</p>
+    <span class="eyebrow" style="display:block">Kontakt</span>
+    <h2>Napisz do autora</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Masz pytanie, sugestię albo znalazłeś błąd w aplikacji? Daj znać!</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#" aria-disabled="true">Wkrótce w App Store</a>
-      <a class="btn btn-ghost" href="mailto:piornik.app@gmail.com">Napisz do autora</a>
+      <a class="btn btn-primary" href="mailto:piornik.app@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        piornik.app@gmail.com
+      </a>
+      <a class="btn btn-ghost" href="https://x.com/piornik_app" target="_blank" rel="noopener noreferrer" aria-label="Piórnik na X">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        @piornik_app
+      </a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/piornik" target="_blank" rel="noopener noreferrer" aria-label="Piórnik na Facebooku">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+        Facebook
+      </a>
     </div>
   </div>
 </section>
@@ -333,5 +447,112 @@ footer p{margin:6px 0;max-width:70em}
   </div>
 </footer>
 
+<dialog id="store-modal" class="modal" aria-labelledby="store-modal-title">
+  <button type="button" class="modal-close" aria-label="Zamknij" data-close>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+  </button>
+  <img class="modal-icon" src="icon.png" alt="">
+  <h3 id="store-modal-title">Wkrótce w sklepie</h3>
+  <p>Piórnik nie jest jeszcze dostępny do pobrania. Pracujemy nad publikacją — damy znać, gdy tylko aplikacja pojawi się w sklepie.</p>
+  <div class="modal-actions">
+    <button type="button" class="btn btn-primary" data-close>OK</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var KEY="piornik-theme";
+  var root=document.documentElement;
+  var meta=document.getElementById("theme-color");
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  var opts=Array.prototype.slice.call(document.querySelectorAll(".theme-opt"));
+  var sources=Array.prototype.slice.call(document.querySelectorAll('picture source[srcset*="screens/dark/"]'));
+  var switchTimer;
+
+  function readSaved(){
+    try{var s=localStorage.getItem(KEY);if(s==="light"||s==="dark")return s;}catch(e){}
+    return null;
+  }
+
+  function resolveTheme(saved){
+    if(saved==="light"||saved==="dark")return saved;
+    return mq&&mq.matches?"dark":"light";
+  }
+
+  function applyTheme(theme,animate){
+    var dark=theme==="dark";
+    if(animate){
+      clearTimeout(switchTimer);
+      root.classList.add("theme-switching");
+      switchTimer=setTimeout(function(){root.classList.remove("theme-switching");},240);
+    }
+    root.dataset.theme=theme;
+    if(meta)meta.setAttribute("content",dark?"#0d0f14":"#f6f7fb");
+    var mediaVal=dark?"all":"not all";
+    for(var i=0;i<sources.length;i++)sources[i].media=mediaVal;
+    for(var j=0;j<opts.length;j++){
+      var active=opts[j].getAttribute("data-theme-value")===theme;
+      opts[j].setAttribute("aria-checked",active?"true":"false");
+      opts[j].tabIndex=active?0:-1;
+    }
+  }
+
+  function selectTheme(theme){
+    try{localStorage.setItem(KEY,theme);}catch(e){}
+    applyTheme(theme,true);
+  }
+
+  opts.forEach(function(btn,idx){
+    btn.addEventListener("click",function(){
+      selectTheme(btn.getAttribute("data-theme-value"));
+    });
+    btn.addEventListener("keydown",function(e){
+      var next=-1;
+      if(e.key==="ArrowRight"||e.key==="ArrowDown")next=(idx+1)%opts.length;
+      else if(e.key==="ArrowLeft"||e.key==="ArrowUp")next=(idx-1+opts.length)%opts.length;
+      else if(e.key==="Home")next=0;
+      else if(e.key==="End")next=opts.length-1;
+      if(next!==-1){
+        e.preventDefault();
+        opts[next].focus();
+        selectTheme(opts[next].getAttribute("data-theme-value"));
+      }
+    });
+  });
+
+  if(mq){
+    var onMq=function(){if(readSaved()===null)applyTheme(resolveTheme(null),true);};
+    if(mq.addEventListener)mq.addEventListener("change",onMq);
+    else if(mq.addListener)mq.addListener(onMq);
+  }
+  window.addEventListener("storage",function(e){
+    if(e.key===KEY)applyTheme(resolveTheme(readSaved()),true);
+  });
+
+  applyTheme(resolveTheme(readSaved()),false);
+})();
+
+(function(){
+  var modal=document.getElementById("store-modal");
+  var title=document.getElementById("store-modal-title");
+  if(!modal||!modal.showModal)return;
+  var storeBtns=document.querySelectorAll(".store-btn[data-store]");
+  for(var i=0;i<storeBtns.length;i++){
+    storeBtns[i].addEventListener("click",function(e){
+      e.preventDefault();
+      var name=this.getAttribute("data-store");
+      if(title)title.textContent="Wkrótce w "+name;
+      modal.showModal();
+    });
+  }
+  var closers=modal.querySelectorAll("[data-close]");
+  for(var j=0;j<closers.length;j++){
+    closers[j].addEventListener("click",function(){modal.close();});
+  }
+  modal.addEventListener("click",function(e){
+    if(e.target===modal)modal.close();
+  });
+})();
+</script>
 </body>
 </html>
