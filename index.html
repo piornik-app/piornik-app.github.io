@@ -62,10 +62,11 @@
 .theme-switching .nav,
 .theme-switching .alt,
 .theme-switching .feat,
-.theme-switching .frame,
+.theme-switching .showcase-b,
+.theme-switching .tab-item,
+.theme-switching .m-card,
 .theme-switching .spec,
 .theme-switching details,
-.theme-switching .extras li,
 .theme-switching .btn,
 .theme-switching .store-btn,
 .theme-switching footer{
@@ -162,17 +163,35 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
   .store-btn .name{font-size:15px}
 }
 
-/* phone with a real screenshot */
+/* hero phone duet (light + dark, clickable to switch theme) */
 .phone-col{display:flex;justify-content:center;position:relative}
-.phone-col::before{content:"";position:absolute;inset:8% -10% 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 28%,transparent),transparent);filter:blur(30px);z-index:0}
-.phone{position:relative;z-index:1;width:min(300px,82vw);aspect-ratio:659/1358;filter:drop-shadow(0 18px 34px rgba(16,24,40,.22)) drop-shadow(0 2px 6px rgba(16,24,40,.10))}
-.phone picture{display:block;width:100%;height:100%}
+.phone-col::before{content:"";position:absolute;inset:8% -10% 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 26%,transparent),transparent);filter:blur(32px);z-index:0;pointer-events:none}
+.duet-phones{position:relative;z-index:1;width:min(380px,86vw);aspect-ratio:400/490;flex:none}
+@media (min-width:901px){.duet-phones{width:clamp(310px,calc((100svh - 156px) * 400 / 490),440px)}}
+.duet-slot{position:absolute;width:58%;aspect-ratio:659/1358;pointer-events:none;transition:transform .34s cubic-bezier(.22,1,.36,1),filter .34s ease}
+.duet-phone{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;border-radius:18.2% / 8.8%;clip-path:inset(0 round 18.2% / 8.8%);outline:none;-webkit-tap-highlight-color:transparent}
+.duet-phone img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.duet-slot:has(.duet-phone:focus-visible){filter:drop-shadow(0 0 0 3px var(--accent)) drop-shadow(0 24px 32px rgba(16,24,40,.28))}
+/* Light mode default: light phone in front, dark phone behind (peeks on hover) */
+.duet-light{left:2%;bottom:2%;z-index:2;transform:rotate(-2.5deg);filter:drop-shadow(0 26px 32px rgba(16,24,40,.26)) drop-shadow(0 6px 10px rgba(16,24,40,.14))}
+.duet-dark{right:2%;top:4%;z-index:1;transform:rotate(3deg) scale(.93);filter:drop-shadow(0 18px 24px rgba(16,24,40,.22)) drop-shadow(0 4px 8px rgba(16,24,40,.12))}
+.duet-dark:hover{transform:rotate(4.5deg) translateX(8px) scale(.95)}
+/* Dark mode: dark phone in front, light phone behind (peeks on hover) */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .phone{filter:drop-shadow(0 22px 44px rgba(0,0,0,.62)) drop-shadow(0 2px 8px rgba(0,0,0,.38))}
+  :root:not([data-theme="light"]) .duet-light{z-index:1;transform:rotate(-3deg) scale(.93);filter:drop-shadow(0 20px 28px rgba(0,0,0,.55))}
+  :root:not([data-theme="light"]) .duet-light:hover{transform:rotate(-4.5deg) translateX(-8px) scale(.95)}
+  :root:not([data-theme="light"]) .duet-dark{z-index:2;transform:rotate(2.5deg);filter:drop-shadow(0 28px 40px rgba(0,0,0,.78))}
+  :root:not([data-theme="light"]) .duet-dark:hover{transform:rotate(2.5deg)}
 }
-:root[data-theme="dark"] .phone{filter:drop-shadow(0 22px 44px rgba(0,0,0,.62)) drop-shadow(0 2px 8px rgba(0,0,0,.38))}
-@media (min-width:901px){.phone{width:clamp(220px,calc((100svh - 148px) * 659 / 1358),300px)}}
-.screen-img{width:100%;height:100%;display:block}
+:root[data-theme="dark"] .duet-light{z-index:1;transform:rotate(-3deg) scale(.93);filter:drop-shadow(0 20px 28px rgba(0,0,0,.55))}
+:root[data-theme="dark"] .duet-light:hover{transform:rotate(-4.5deg) translateX(-8px) scale(.95)}
+:root[data-theme="dark"] .duet-dark{z-index:2;transform:rotate(2.5deg);filter:drop-shadow(0 28px 40px rgba(0,0,0,.78))}
+:root[data-theme="dark"] .duet-dark:hover{transform:rotate(2.5deg)}
+@media (prefers-reduced-motion:reduce){
+  .duet-slot{transition:none}
+  .duet-dark:hover{transform:rotate(3deg) scale(.93)}
+  :root[data-theme="dark"] .duet-light:hover{transform:rotate(-3deg) scale(.93)}
+}
 
 .footnote{font-size:13px;color:var(--text-2);margin-top:14px;max-width:62em}
 
@@ -186,23 +205,82 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .feat p{margin:8px 0 0;color:var(--text-2);font-size:16px}
 
 
-/* screenshots */
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
-@media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.shots{grid-template-columns:1fr}}
-.shot{margin:0}
-.frame{max-width:292px;margin:0 auto;filter:drop-shadow(0 16px 28px rgba(16,24,40,.16)) drop-shadow(0 2px 6px rgba(16,24,40,.08))}
-.frame picture{display:block}
-.frame img{width:100%;height:auto;aspect-ratio:659/1358;display:block}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .frame{filter:drop-shadow(0 20px 36px rgba(0,0,0,.55)) drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+/* feature showcase: Variant B on desktop (interactive list next to one phone), swipeable carousel on mobile (<= 900px) */
+.showcase-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,76px);align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4.5vw,52px)}
+.tab-list{display:flex;flex-direction:column;gap:6px}
+.tab-item{border:1px solid transparent;background:transparent;color:var(--text);border-radius:18px;display:flex;flex-direction:column;transition:background-color .18s,border-color .18s,box-shadow .18s}
+.tab-item:hover:not(.is-active){background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.tab-item.is-active{background:var(--surface);border-color:var(--line);box-shadow:0 4px 16px -8px rgba(16,24,40,.12)}
+:root[data-theme="dark"] .tab-item.is-active{box-shadow:0 8px 24px -10px rgba(0,0,0,.55)}
+.tab-top{width:100%;text-align:left;appearance:none;border:0;background:transparent;color:inherit;font:inherit;border-radius:18px;padding:12px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:padding-bottom .24s cubic-bezier(.22,1,.36,1)}
+.tab-item.is-active .tab-top{padding-bottom:6px}
+.tab-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab-ico{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text-2);display:grid;place-items:center;flex:none;transition:background-color .18s,color .18s}
+.tab-ico svg{width:18px;height:18px;display:block}
+.tab-item:hover .tab-ico{color:var(--text)}
+.tab-item.is-active .tab-ico{background:var(--accent-soft);color:var(--accent-text)}
+.tab-title{font-size:19px;font-weight:650;letter-spacing:-.015em;color:var(--text-2);transition:color .18s}
+.tab-item:hover .tab-title,.tab-item.is-active .tab-title{color:var(--text)}
+.tab-kicker{margin-left:auto;font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--text-2);opacity:.7;white-space:nowrap}
+.tab-item.is-active .tab-kicker{color:var(--accent-text);opacity:1}
+.tab-desc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.22,1,.36,1)}
+.tab-item.is-active .tab-desc{grid-template-rows:1fr}
+.tab-desc>div{overflow:hidden;padding:0 20px}
+.tab-desc p{margin:0 0 0 46px;padding-bottom:12px;color:var(--text-2);font-size:16px;line-height:1.5}
+.stage-media{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage-media::before{content:"";position:absolute;inset:6% -12% -4%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 26%,transparent),transparent);filter:blur(28px);pointer-events:none}
+.device{position:relative;z-index:1;width:min(310px,76vw);aspect-ratio:660/1358;filter:drop-shadow(0 28px 30px rgba(16,24,40,.26)) drop-shadow(0 6px 10px rgba(16,24,40,.14))}
+:root[data-theme="dark"] .device{filter:drop-shadow(0 28px 36px rgba(0,0,0,.7))}
+/* The phone's silhouette (frame of docs/website/frame.png): clears the page background the films carry around the phone.
+   Inline, so it also works when the page is opened from disk. */
+.device video{display:block;width:100%;height:100%;object-fit:contain;background:transparent;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 660 1358'%3E%3Crect x='4' width='651' height='1358' rx='120'/%3E%3Crect y='280' width='8' height='62' rx='2'/%3E%3Crect y='388' width='8' height='101' rx='2'/%3E%3Crect y='517' width='8' height='101' rx='2'/%3E%3Crect x='652' y='423' width='8' height='160' rx='2'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 660 1358'%3E%3Crect x='4' width='651' height='1358' rx='120'/%3E%3Crect y='280' width='8' height='62' rx='2'/%3E%3Crect y='388' width='8' height='101' rx='2'/%3E%3Crect y='517' width='8' height='101' rx='2'/%3E%3Crect x='652' y='423' width='8' height='160' rx='2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.stage-media .device video{position:absolute;inset:0;transition:opacity .16s ease}
+.stage-media .device video.is-back{opacity:0;pointer-events:none;z-index:1}
+.stage-media .device video.is-front{opacity:1;z-index:2}
+.film-controls{position:relative;z-index:2;width:min(280px,72vw);display:flex;align-items:center;gap:12px}
+.film-toggle{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text-2);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;transition:color .2s,transform .15s}
+.film-toggle:hover{color:var(--text)}
+.film-toggle:active{transform:scale(.94)}
+.film-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.film-toggle svg{width:14px;height:14px}
+.film-toggle .i-play,.film-toggle.is-paused .i-pause{display:none}
+.film-toggle.is-paused .i-play{display:block}
+.film-scrub{flex:1;padding:10px 0;cursor:pointer;touch-action:none;outline:none}
+.film-scrub-track{display:block;height:4px;border-radius:999px;background:color-mix(in srgb,var(--text) 14%,transparent);overflow:hidden;transition:height .15s}
+.film-scrub:hover .film-scrub-track,.film-scrub:focus-visible .film-scrub-track{height:5px}
+.film-scrub:focus-visible .film-scrub-track{outline:2px solid var(--accent);outline-offset:3px}
+.film-scrub-fill{display:block;width:100%;height:100%;border-radius:999px;background:var(--accent);transform-origin:left center;transform:scaleX(0);will-change:transform}
+
+/* mobile swipeable carousel (shown <= 900px) */
+.carousel-mobile{display:none}
+.m-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:4px 20px 18px;scroll-padding-left:20px}
+.m-track::-webkit-scrollbar{display:none}
+.m-card{flex:0 0 min(320px,84vw);scroll-snap-align:center;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:22px 20px 22px;position:relative;overflow:hidden}
+.m-media{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 0 14px}
+.m-media::before{content:"";position:absolute;inset:8% 4% 4%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent);filter:blur(24px);pointer-events:none}
+.m-card .device{width:min(232px,62vw);filter:drop-shadow(0 18px 24px rgba(16,24,40,.22)) drop-shadow(0 4px 8px rgba(16,24,40,.12))}
+:root[data-theme="dark"] .m-card .device{filter:drop-shadow(0 20px 28px rgba(0,0,0,.65))}
+.m-card .film-controls{width:min(216px,58vw);gap:10px}
+.m-card .film-toggle{width:32px;height:32px}
+.m-card .film-toggle svg{width:13px;height:13px}
+.m-body{display:flex;flex-direction:column;gap:6px}
+.feature-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.feature-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.m-body h3{font-size:21px;font-weight:750;letter-spacing:-.02em;line-height:1.18}
+.m-body p{margin:0;color:var(--text-2);font-size:15px;line-height:1.5}
+.m-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.m-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .22s cubic-bezier(.22,1,.36,1),background-color .22s}
+.m-dot[aria-current="true"]{width:24px;background:var(--accent)}
+.m-dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:900px){
+  .showcase-b{display:none}
+  .carousel-mobile{display:block}
 }
-:root[data-theme="dark"] .frame{filter:drop-shadow(0 20px 36px rgba(0,0,0,.55)) drop-shadow(0 2px 8px rgba(0,0,0,.35))}
-.shot figcaption{text-align:center;margin-top:14px}
-.shot figcaption p{margin:4px 0 0;color:var(--text-2);font-size:15px}
-.extras{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.extras li{font-size:15px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text-2)}
-.extras b{color:var(--text);font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .tab-top,.tab-desc,.film-toggle,.m-dot,.stage-media .device video{transition:none}
+  .m-track{scroll-behavior:auto}
+}
 
 /* alternating section surface */
 .alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -262,9 +340,6 @@ footer p{margin:6px 0;max-width:70em}
 .modal::backdrop{background:rgba(7,12,24,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal[open]{animation:modal-in .18s cubic-bezier(.22,1,.36,1)}
 @keyframes modal-in{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
-.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:999px;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.modal-close:hover{background:var(--surface-2);color:var(--text)}
-.modal-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .modal-icon{width:52px;height:52px;border-radius:14px;margin:0 auto 14px;box-shadow:var(--shadow)}
 .modal h3{font-size:21px;font-weight:700;margin:0}
 .modal p{margin:10px 0 0;color:var(--text-2);font-size:15.5px;line-height:1.5}
@@ -300,7 +375,7 @@ footer p{margin:6px 0;max-width:70em}
     <div>
       <span class="eyebrow">Dla rodziców korzystających z Librus Synergia</span>
       <h1>Szkoła dziecka w jednym spojrzeniu.</h1>
-      <p class="lead">Widok na dziś, wiadomości, kalendarz, łatwe wyszukiwanie. Bez reklam i bez własnego serwera. Logujesz się kontem Synergii.</p>
+      <p class="lead">Plan dnia, przejrzysty kalendarz, wiadomości jak w Gmailu, szybkie wyszukiwanie. Bez zbędnych zakładek, bez reklam, bez własnego serwera — logujesz się kontem Synergii.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#funkcje">Zobacz, jak działa
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg>
@@ -318,8 +393,19 @@ footer p{margin:6px 0;max-width:70em}
       </div>
     </div>
 
-    <div class="phone-col" aria-hidden="true">
-      <div class="phone"><picture><source srcset="screens/dark/framed/dzis.png" media="(prefers-color-scheme: dark)"><img class="screen-img" src="screens/light/framed/dzis.png" width="659" height="1358" alt=""></picture></div>
+    <div class="phone-col">
+      <div class="duet-phones" id="hero-duet">
+        <div class="duet-slot duet-light">
+          <button type="button" class="duet-phone" data-pick-theme="light" aria-label="Włącz motyw jasny" aria-pressed="true">
+            <img src="screens/light/framed/dzis.png" width="659" height="1358" alt="">
+          </button>
+        </div>
+        <div class="duet-slot duet-dark">
+          <button type="button" class="duet-phone" data-pick-theme="dark" aria-label="Włącz motyw ciemny" aria-pressed="false">
+            <img src="screens/dark/framed/dzis.png" width="659" height="1358" alt="">
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -328,40 +414,301 @@ footer p{margin:6px 0;max-width:70em}
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Funkcje</span>
-      <h2>Co potrafi Piórnik</h2>
+      <h2>Co mieści Piórnik</h2>
     </div>
-    <div class="shots">
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="screens/dark/framed/dzis.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/dzis.png" width="659" height="1358" alt="Ekran Dziś: sprawy do załatwienia, nowości od wczoraj i plan dnia" loading="lazy"></picture></div>
-        <figcaption><h3>Dziś</h3><p>Nowości od wczoraj, sprawy do załatwienia i plan dnia z zastępstwami.</p></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="screens/dark/framed/wiadomosci.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/wiadomosci.png" width="659" height="1358" alt="Skrzynka wiadomości z wątkami" loading="lazy"></picture></div>
-        <figcaption><h3>Wiadomości</h3><p>Wątki, odpowiedzi, szkice, etykiety, kosz i załączniki.</p></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="screens/dark/framed/kalendarz.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/kalendarz.png" width="659" height="1358" alt="Kalendarz: tydzień z lekcjami, sprawdzianami i zadaniami" loading="lazy"></picture></div>
-        <figcaption><h3>Kalendarz</h3><p>Lekcje, sprawdziany i zadania domowe w widoku dnia, tygodnia lub miesiąca.</p></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="screens/dark/framed/oceny.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/oceny.png" width="659" height="1358" alt="Oceny z przedmiotów ze średnimi" loading="lazy"></picture></div>
-        <figcaption><h3>Oceny</h3><p>Oceny z każdego przedmiotu, nowe oznaczone kropką.</p></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="screens/dark/framed/usprawiedliw.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/usprawiedliw.png" width="659" height="1358" alt="Formularz e-usprawiedliwienia" loading="lazy"></picture></div>
-        <figcaption><h3>E-usprawiedliwienia</h3><p>Zaznaczasz dni, wpisujesz treść i wysyłasz.</p></figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="screens/dark/framed/dzieci.png" media="(prefers-color-scheme: dark)"><img src="screens/light/framed/dzieci.png" width="659" height="1358" alt="Wybór dziecka: dwoje dzieci, przy jednym 3 nowe" loading="lazy"></picture></div>
-        <figcaption><h3>Kilkoro dzieci</h3><p>Każde dziecko ze swoim loginem, przełączane jednym dotknięciem.</p></figcaption>
-      </figure>
+    <!-- Desktop: interactive list next to one phone (Variant B) -->
+    <div class="showcase-b">
+      <div class="tab-list" role="tablist" aria-label="Funkcje aplikacji" aria-orientation="vertical">
+        <div class="tab-item is-active"
+          data-film-src="films/dzis-nowosci"
+          data-film-label="Film: na ekranie Dziś rodzic przytrzymuje wiadomość o wycieczce do muzeum i czyta ją w podglądzie, a potem przesuwa w lewo wydarzenie „Pasowanie na czytelnika”, które znika z nowości.">
+          <button type="button" class="tab-top" role="tab" aria-selected="true" tabindex="0">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            <span class="tab-title">Nowości od wczoraj</span>
+            <span class="tab-kicker">Dziś</span>
+          </button>
+          <div class="tab-desc"><div><p>Przytrzymaj, by przeczytać wiadomość bez jej otwierania. Przesuń w lewo, by ukryć nieistotne lub przeczytane informacje.</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/dzis-lekcja"
+          data-film-label="Film: rodzic dotyka trwającej lekcji języka polskiego. Otwierają się szczegóły: zastępstwo, sala 12, temat „Rzeczownik – nazwy osób, rzeczy i zwierząt” i wcześniejsze tematy.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>
+            <span class="tab-title">Szczegóły lekcji</span>
+            <span class="tab-kicker">Dziś</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Dotknij lekcji: temat, sala, nauczyciel, zastępstwo. Niżej wcześniejsze tematy lekcji.</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/kalendarz-tydzien"
+          data-film-label="Film: w Kalendarzu rodzic przełącza widok z Dnia na Tydzień, gdzie widać cały plan z zastępstwami, odwołaną lekcją i kropkami sprawdzianów. Dotyka czwartkowej matematyki ze sprawdzianem i otwiera szczegóły: zakres „dodawanie i odejmowanie w zakresie 100”, nauczyciel, sala i przycisk dodania do kalendarza.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <span class="tab-title">Plan lekcji i sprawdziany</span>
+            <span class="tab-kicker">Kalendarz</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Widok dnia, tygodnia i miesiąca z lekcjami, zastępstwami, sprawdzianami i zadaniami domowymi. Każdy sprawdzian czy wycieczkę dodasz jednym dotknięciem do kalendarza w telefonie.</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/wiadomosci-szukaj"
+          data-film-label="Film: rodzic otwiera szukanie, wybiera z podpowiedzi wychowawczynię Joannę Temperówkę i wpisuje „wycieczke” bez polskiej litery. W wynikach podświetlone są słowa „Wycieczka”, „wycieczkę” i „wycieczką”, a potem otwiera się wiadomość o wycieczce z tymi samymi podświetleniami.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="tab-title">Szukanie w wiadomościach</span>
+            <span class="tab-kicker">Wiadomości</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Podpowiedzi osób z odebranych i wysłanych wiadomości, wsparcie dla polskich końcówek, pisanie bez polskich znaków, podświetlone znalezione słowa.</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/wiadomosci-watek"
+          data-film-label="Film: rodzic otwiera rozmowę z wychowawczynią o nieobecności Zuzi: obie wiadomości są w jednym wątku. Odpowiada „Dziękuję!”, wysyła, a na pasku „Wysyłanie wiadomości…” stuka „Cofnij” i wraca do edycji.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span>
+            <span class="tab-title">Rozmowy w wątkach</span>
+            <span class="tab-kicker">Wiadomości</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Cała rozmowa w jednym wątku, jak w Gmailu. Masz czas na anulowanie omyłkowo wysłanej wiadomości.</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/wiadomosci-etykiety"
+          data-film-label="Film: rodzic przytrzymuje zaproszenie na warsztaty dla rodziców, wybiera z menu Etykiety, a potem Ważne. Przy wiadomości pojawia się czerwona etykieta „Ważne”.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg></span>
+            <span class="tab-title">Etykiety</span>
+            <span class="tab-kicker">Wiadomości</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Oznaczaj wiadomości etykietami, np. Wycieczki albo Ważne. Zmiany zapisują się w Librusie, więc widzisz je też w przeglądarce.</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/szukaj-wszedzie"
+          data-film-label="Film: rodzic wpisuje „odejmow” w polu Szukaj na ekranie Dziś. Słowo znajduje się w wiadomości od wychowawczyni, w sprawdzianie w kalendarzu i w tematach lekcji. Rodzic zawęża wyniki do kalendarza i otwiera sprawdzian z matematyki.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></span>
+            <span class="tab-title">Szukaj wszędzie</span>
+            <span class="tab-kicker">Szukaj</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Przeszukiwanie wiadomości, ogłoszeń, sprawdzianów, tematów lekcji, ocen, uwag - wszystko na raz!</p></div></div>
+        </div>
+
+        <div class="tab-item"
+          data-film-src="films/konto-dzieci"
+          data-film-label="Film: na ekranie Dziś Stanisława rodzic dotyka awatara SK z czerwoną kropką. Otwiera się arkusz Dzieci z Zuzanną (klasa 2b, 3 nowe) i Stanisławem (klasa 5a). Po dotknięciu Zuzanny ekran Dziś natychmiast przełącza się na jej plan lekcji i nowości.">
+          <button type="button" class="tab-top" role="tab" aria-selected="false" tabindex="-1">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span class="tab-title">Kilkoro dzieci</span>
+            <span class="tab-kicker">Dzieci</span>
+          </button>
+          <div class="tab-desc" aria-hidden="true"><div><p>Każde dziecko ze swoim loginem, przełączane jednym dotknięciem — bez wylogowywania.</p></div></div>
+        </div>
+      </div>
+
+      <div class="stage-media" role="tabpanel">
+        <div class="device" id="stage-device">
+          <video id="stage-video" class="is-front" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="films/dzis-nowosci-light.jpg" aria-label="Film: na ekranie Dziś rodzic przytrzymuje wiadomość o wycieczce do muzeum i czyta ją w podglądzie, a potem przesuwa w lewo wydarzenie „Pasowanie na czytelnika”, które znika z nowości.">
+            <source src="films/dzis-nowosci-light.webm" type="video/webm">
+            <source src="films/dzis-nowosci-light.mp4" type="video/mp4">
+          </video>
+          <video id="stage-video-buf" class="is-back" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        </div>
+        <div class="film-controls">
+          <button type="button" class="film-toggle" id="stage-toggle" aria-label="Wstrzymaj film">
+            <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+          </button>
+          <div class="film-scrub" id="stage-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+          </div>
+        </div>
+      </div>
     </div>
-    <ul class="extras">
-      <li><b>Frekwencja, uwagi, ogłoszenia</b> i tematy lekcji.</li>
-      <li><b>Szukaj wszędzie</b> w wiadomościach, ocenach i terminarzu.</li>
-      <li><b>Powiadomienia</b> najwyżej raz na godzinę, nigdy w nocy.</li>
-      <li><b>Wygląd</b> jasny, ciemny lub systemowy, duży tekst i VoiceOver.</li>
-    </ul>
+
+    <!-- Mobile (<= 900px): swipeable phone carousel -->
+    <div class="carousel-mobile" aria-label="Funkcje aplikacji">
+      <div class="m-track" id="m-track">
+        <article class="m-card" data-m-film aria-labelledby="m-nowosci">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/dzis-nowosci" poster="films/dzis-nowosci-light.jpg" aria-label="Film: na ekranie Dziś rodzic przytrzymuje wiadomość o wycieczce do muzeum i czyta ją w podglądzie, a potem przesuwa w lewo wydarzenie „Pasowanie na czytelnika”, które znika z nowości."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Dziś</span>
+            <h3 id="m-nowosci">Nowości od wczoraj</h3>
+            <p>Przytrzymaj, by przeczytać wiadomość bez jej otwierania. Przesuń w lewo, by ukryć nieistotne lub przeczytane informacje.</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-lekcja">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/dzis-lekcja" poster="films/dzis-lekcja-light.jpg" aria-label="Film: rodzic dotyka trwającej lekcji języka polskiego. Otwierają się szczegóły: zastępstwo, sala 12, temat „Rzeczownik – nazwy osób, rzeczy i zwierząt” i wcześniejsze tematy."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Dziś</span>
+            <h3 id="m-lekcja">Szczegóły lekcji</h3>
+            <p>Dotknij lekcji: temat, sala, nauczyciel, zastępstwo. Niżej wcześniejsze tematy lekcji.</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-tydzien">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/kalendarz-tydzien" poster="films/kalendarz-tydzien-light.jpg" aria-label="Film: w Kalendarzu rodzic przełącza widok z Dnia na Tydzień, gdzie widać cały plan z zastępstwami, odwołaną lekcją i kropkami sprawdzianów. Dotyka czwartkowej matematyki ze sprawdzianem i otwiera szczegóły: zakres „dodawanie i odejmowanie w zakresie 100”, nauczyciel, sala i przycisk dodania do kalendarza."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Kalendarz</span>
+            <h3 id="m-tydzien">Plan lekcji i sprawdziany</h3>
+            <p>Widok dnia, tygodnia i miesiąca z lekcjami, zastępstwami, sprawdzianami i zadaniami domowymi. Każdy sprawdzian czy wycieczkę dodasz jednym dotknięciem do kalendarza w telefonie.</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-szukaj">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/wiadomosci-szukaj" poster="films/wiadomosci-szukaj-light.jpg" aria-label="Film: rodzic otwiera szukanie, wybiera z podpowiedzi wychowawczynię Joannę Temperówkę i wpisuje „wycieczke” bez polskiej litery. W wynikach podświetlone są słowa „Wycieczka”, „wycieczkę” i „wycieczką”, a potem otwiera się wiadomość o wycieczce z tymi samymi podświetleniami."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Wiadomości</span>
+            <h3 id="m-szukaj">Szukanie w wiadomościach</h3>
+            <p>Podpowiedzi osób z odebranych i wysłanych wiadomości, wsparcie dla polskich końcówek, pisanie bez polskich znaków, podświetlone znalezione słowa.</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-watek">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/wiadomosci-watek" poster="films/wiadomosci-watek-light.jpg" aria-label="Film: rodzic otwiera rozmowę z wychowawczynią o nieobecności Zuzi: obie wiadomości są w jednym wątku. Odpowiada „Dziękuję!”, wysyła, a na pasku „Wysyłanie wiadomości…” stuka „Cofnij” i wraca do edycji."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Wiadomości</span>
+            <h3 id="m-watek">Rozmowy w wątkach</h3>
+            <p>Cała rozmowa w jednym wątku, jak w Gmailu. Masz czas na anulowanie omyłkowo wysłanej wiadomości.</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-etykiety">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/wiadomosci-etykiety" poster="films/wiadomosci-etykiety-light.jpg" aria-label="Film: rodzic przytrzymuje zaproszenie na warsztaty dla rodziców, wybiera z menu Etykiety, a potem Ważne. Przy wiadomości pojawia się czerwona etykieta „Ważne”."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Wiadomości</span>
+            <h3 id="m-etykiety">Etykiety</h3>
+            <p>Oznaczaj wiadomości etykietami, np. Wycieczki albo Ważne. Zmiany zapisują się w Librusie, więc widzisz je też w przeglądarce.</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-wszedzie">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/szukaj-wszedzie" poster="films/szukaj-wszedzie-light.jpg" aria-label="Film: rodzic wpisuje „odejmow” w polu Szukaj na ekranie Dziś. Słowo znajduje się w wiadomości od wychowawczyni, w sprawdzianie w kalendarzu i w tematach lekcji. Rodzic zawęża wyniki do kalendarza i otwiera sprawdzian z matematyki."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Szukaj</span>
+            <h3 id="m-wszedzie">Szukaj wszędzie</h3>
+            <p>Przeszukiwanie wiadomości, ogłoszeń, sprawdzianów, tematów lekcji, ocen, uwag - wszystko na raz!</p>
+          </div>
+        </article>
+
+        <article class="m-card" data-m-film aria-labelledby="m-dzieci">
+          <div class="m-media">
+            <div class="device">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-src="films/konto-dzieci" poster="films/konto-dzieci-light.jpg" aria-label="Film: na ekranie Dziś Stanisława rodzic dotyka awatara SK z czerwoną kropką. Otwiera się arkusz Dzieci z Zuzanną (klasa 2b, 3 nowe) i Stanisławem (klasa 5a). Po dotknięciu Zuzanny ekran Dziś natychmiast przełącza się na jej plan lekcji i nowości."></video>
+            </div>
+            <div class="film-controls">
+              <button type="button" class="film-toggle" aria-label="Wstrzymaj film">
+                <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.2v11.6c0 .8.9 1.3 1.6.9l9.2-5.8c.6-.4.6-1.4 0-1.8L8.1 3.3c-.7-.4-1.6.1-1.6.9z"/></svg>
+              </button>
+              <div class="film-scrub" role="slider" tabindex="0" aria-label="Postęp filmu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="film-scrub-track"><span class="film-scrub-fill"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="m-body">
+            <span class="feature-kicker">Dzieci</span>
+            <h3 id="m-dzieci">Kilkoro dzieci</h3>
+            <p>Każde dziecko ze swoim loginem, przełączane jednym dotknięciem — bez wylogowywania.</p>
+          </div>
+        </article>
+      </div>
+      <div class="m-dots" id="m-dots" aria-label="Pozycja w karuzeli"></div>
+    </div>
   </div>
 </section>
 
@@ -393,7 +740,7 @@ footer p{margin:6px 0;max-width:70em}
         <h3>Z kim łączy się aplikacja</h3>
         <ul>
           <li>Wyłącznie z serwerami Librusa, tymi samymi, z których korzysta Synergia w przeglądarce: logowanie, dane dziennika i moduł wiadomości.</li>
-          <li>Logowanie danymi do Synergii, które wydała szkoła. Piórnik nie korzysta z Konta LIBRUS.</li>
+          <li>Logowanie kontem Synergii. Piórnik nie korzysta z Konta LIBRUS.</li>
           <li>Tylko HTTPS. Sesja odnawiana w tle, bez ponownego wpisywania hasła.</li>
         </ul>
       </div>
@@ -408,7 +755,7 @@ footer p{margin:6px 0;max-width:70em}
       <span class="eyebrow">Pytania</span>
       <h2>Najczęstsze pytania</h2>
     </div>
-    <details><summary>Czy Piórnik to aplikacja firmy Librus?</summary><p>Nie. Piórnik to niezależny projekt, niepowiązany z Librus Sp. z o.o. Logujesz się w nim danymi do Synergii, które dostałeś ze szkoły.</p></details>
+    <details><summary>Czy Piórnik to aplikacja firmy Librus?</summary><p>Nie. Piórnik to niezależny projekt, niezwiązany z Librus Sp. z o.o. Logujesz się w nim kontem Synergii.</p></details>
     <details><summary>Ile kosztuje?</summary><p>Nic. Piórnik jest bezpłatny, nie ma reklam ani płatności w aplikacji. Nie ma własnego serwera.</p></details>
     <details><summary>Czy moje hasło jest bezpieczne?</summary><p>Hasło trafia tylko do pęku kluczy iOS na Twoim telefonie i jest wysyłane wyłącznie do Librusa podczas logowania. Autor aplikacji nie ma do niego dostępu.</p></details>
     <details><summary>Czy muszę odinstalować aplikację Librus?</summary><p>Nie. Obie aplikacje mogą działać obok siebie. Część funkcji, np. własne wydarzenia w kalendarzu czy natychmiastowe powiadomienia, znajdziesz tylko w aplikacji Librus.</p></details>
@@ -448,9 +795,6 @@ footer p{margin:6px 0;max-width:70em}
 </footer>
 
 <dialog id="store-modal" class="modal" aria-labelledby="store-modal-title">
-  <button type="button" class="modal-close" aria-label="Zamknij" data-close>
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
-  </button>
   <img class="modal-icon" src="icon.png" alt="">
   <h3 id="store-modal-title">Wkrótce w sklepie</h3>
   <p>Piórnik nie jest jeszcze dostępny do pobrania. Pracujemy nad publikacją — damy znać, gdy tylko aplikacja pojawi się w sklepie.</p>
@@ -530,6 +874,324 @@ footer p{margin:6px 0;max-width:70em}
   });
 
   applyTheme(resolveTheme(readSaved()),false);
+})();
+
+/* Feature films: desktop uses Variant B (tab list + single phone), mobile (<= 900px) switches to a swipeable carousel.
+   Only the active layout loads and plays videos, matching light/dark data-theme. */
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mobileMq=window.matchMedia?window.matchMedia("(max-width: 900px)"):null;
+  var probe=document.createElement("video");
+  var ext=probe.canPlayType&&probe.canPlayType('video/webm; codecs="vp9"')?"webm":"mp4";
+  function theme(){return root.dataset.theme==="dark"?"dark":"light";}
+  function isMobile(){return !!(mobileMq&&mobileMq.matches);}
+
+  /* Desktop stage (Variant B) */
+  var tabList=document.querySelector(".tab-list");
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab-item"));
+  var stageVideo=document.getElementById("stage-video");
+  var stageToggle=document.getElementById("stage-toggle");
+  var stageBase=tabs[0]?tabs[0].getAttribute("data-film-src"):"films/dzis-nowosci";
+  var stageInView=false;
+  var stagePaused=reduce;
+
+  function lockTabListHeight(){
+    if(!tabList||!tabs.length)return;
+    if(isMobile()){tabList.style.minHeight="";return;}
+    var gap=parseFloat(getComputedStyle(tabList).rowGap||"0")||0;
+    var sum=gap*Math.max(0,tabs.length-1),maxDesc=0;
+    tabs.forEach(function(item){
+      var btn=item.querySelector(".tab-top");
+      var p=item.querySelector(".tab-desc p");
+      var cs=getComputedStyle(item);
+      var borders=(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+      if(btn)sum+=btn.getBoundingClientRect().height+borders;
+      if(p){
+        var h=p.getBoundingClientRect().height;
+        if(h>maxDesc)maxDesc=h;
+      }
+    });
+    if(sum>0)tabList.style.minHeight=Math.ceil(sum+maxDesc)+"px";
+  }
+
+  var stageActive=stageVideo;
+  var stageBuffer=document.getElementById("stage-video-buf");
+  var stageDevice=document.getElementById("stage-device");
+  var stageLabel=stageActive.getAttribute("aria-label")||"";
+  var stageSwitchId=0;
+  var stageTargetKey="";
+  function loadStage(keepTime){
+    if(isMobile())return;
+    var t=theme();
+    var key=stageBase+"|"+t;
+    if(stageTargetKey===key)return;
+    stageTargetKey=key;
+    var firstLoad=!stageActive.getAttribute("data-loaded");
+    if(firstLoad||!stageBuffer){
+      var at0=keepTime?(stageActive.currentTime||0):0;
+      stageActive.setAttribute("data-loaded",key);
+      stageActive.poster=stageBase+"-"+t+".jpg";
+      stageActive.src=stageBase+"-"+t+"."+ext;
+      if(at0>0)stageActive.addEventListener("loadedmetadata",function(){try{stageActive.currentTime=at0;}catch(e){}},{once:true});
+      return;
+    }
+    var token=++stageSwitchId;
+    var at=keepTime?(stageActive.currentTime||0):0;
+    var incoming=stageBuffer;
+    var outgoing=stageActive;
+    incoming.setAttribute("data-loaded",key);
+    incoming.removeAttribute("poster");
+    incoming.preload="auto";
+    incoming.src=stageBase+"-"+t+"."+ext;
+    var committed=false;
+    function commit(){
+      if(committed||token!==stageSwitchId)return;
+      committed=true;
+      incoming.setAttribute("aria-label",stageLabel);
+      incoming.removeAttribute("aria-hidden");
+      outgoing.setAttribute("aria-hidden","true");
+      incoming.classList.remove("is-back");
+      incoming.classList.add("is-front");
+      outgoing.classList.remove("is-front");
+      outgoing.classList.add("is-back");
+      stageActive=incoming;
+      stageBuffer=outgoing;
+      if(!isMobile()&&stageInView&&!stagePaused&&!document.hidden){
+        var r=stageActive.play();
+        if(r&&r.catch)r.catch(function(){});
+      }
+      drawStageScrub();
+      setTimeout(function(){if(outgoing===stageBuffer&&!outgoing.paused)outgoing.pause();},200);
+    }
+    if(at>0){
+      incoming.addEventListener("loadedmetadata",function(){
+        if(token!==stageSwitchId)return;
+        try{incoming.currentTime=at;}catch(e){commit();return;}
+        incoming.addEventListener("seeked",commit,{once:true});
+      },{once:true});
+    }else{
+      incoming.addEventListener("loadeddata",commit,{once:true});
+    }
+    incoming.load();
+  }
+  function syncStage(){
+    if(!isMobile()&&stageInView&&!stagePaused&&!document.hidden){
+      loadStage(false);
+      stageActive.preload="auto";
+      var r=stageActive.play();
+      if(r&&r.catch)r.catch(function(){});
+    }else if(!stageActive.paused){stageActive.pause();}
+    stageToggle.classList.toggle("is-paused",stagePaused);
+    stageToggle.setAttribute("aria-label",stagePaused?"Odtwórz film":"Wstrzymaj film");
+  }
+  function selectTab(idx){
+    tabs.forEach(function(item,i){
+      var on=i===idx;
+      var btn=item.querySelector(".tab-top");
+      var desc=item.querySelector(".tab-desc");
+      item.classList.toggle("is-active",on);
+      if(btn){
+        btn.setAttribute("aria-selected",on?"true":"false");
+        btn.tabIndex=on?0:-1;
+      }
+      if(desc){
+        if(on)desc.removeAttribute("aria-hidden");
+        else desc.setAttribute("aria-hidden","true");
+      }
+    });
+    var chosen=tabs[idx];
+    stageBase=chosen.getAttribute("data-film-src");
+    stageLabel=chosen.getAttribute("data-film-label")||"";
+    stageActive.setAttribute("aria-label",stageLabel);
+    stagePaused=reduce;
+    loadStage(false);
+    drawStageScrub();
+    syncStage();
+  }
+  tabs.forEach(function(item,idx){
+    var btn=item.querySelector(".tab-top");
+    if(!btn)return;
+    btn.addEventListener("click",function(){selectTab(idx);});
+    btn.addEventListener("keydown",function(e){
+      var next=-1;
+      if(e.key==="ArrowDown"||e.key==="ArrowRight")next=(idx+1)%tabs.length;
+      else if(e.key==="ArrowUp"||e.key==="ArrowLeft")next=(idx-1+tabs.length)%tabs.length;
+      else if(e.key==="Home")next=0;
+      else if(e.key==="End")next=tabs.length-1;
+      if(next!==-1){
+        e.preventDefault();
+        var nextBtn=tabs[next].querySelector(".tab-top");
+        if(nextBtn)nextBtn.focus();
+        selectTab(next);
+      }
+    });
+  });
+  function wireScrub(videos,scrub,getActive){
+    var list=Array.isArray(videos)?videos:[videos];
+    var current=getActive||function(){return list[0];};
+    if(!list[0]||!scrub)return function(){};
+    var fill=scrub.querySelector(".film-scrub-fill"),raf=0,dragging=false;
+    function draw(){
+      var video=current();
+      var d=video.duration,r=(d&&isFinite(d)&&d>0)?Math.max(0,Math.min(1,(video.currentTime||0)/d)):0;
+      if(fill)fill.style.transform="scaleX("+r+")";
+      scrub.setAttribute("aria-valuenow",String(Math.round(r*100)));
+    }
+    function tick(){
+      var video=current();
+      draw();
+      if(!video.paused&&!video.ended&&!document.hidden){raf=requestAnimationFrame(tick);}
+      else{raf=0;}
+    }
+    function start(){if(!raf)raf=requestAnimationFrame(tick);}
+    function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}draw();}
+    function seek(clientX){
+      var video=current(),d=video.duration;
+      if(!d||!isFinite(d)||d<=0)return;
+      var rect=scrub.getBoundingClientRect();
+      var r=Math.max(0,Math.min(1,(clientX-rect.left)/(rect.width||1)));
+      try{video.currentTime=r*d;}catch(e){}
+      draw();
+    }
+    list.forEach(function(v){
+      if(!v)return;
+      v.addEventListener("play",function(){if(v===current())start();});
+      v.addEventListener("pause",function(){if(v===current())stop();});
+      v.addEventListener("ended",function(){if(v===current())stop();});
+      v.addEventListener("timeupdate",function(){if(v===current())draw();});
+      v.addEventListener("seeked",function(){if(v===current())draw();});
+      v.addEventListener("loadedmetadata",function(){if(v===current())draw();});
+      v.addEventListener("emptied",function(){if(v===current())draw();});
+    });
+    scrub.addEventListener("pointerdown",function(e){
+      dragging=true;
+      if(scrub.setPointerCapture)try{scrub.setPointerCapture(e.pointerId);}catch(err){}
+      seek(e.clientX);
+    });
+    scrub.addEventListener("pointermove",function(e){if(dragging)seek(e.clientX);});
+    scrub.addEventListener("pointerup",function(){dragging=false;});
+    scrub.addEventListener("pointercancel",function(){dragging=false;});
+    scrub.addEventListener("keydown",function(e){
+      var video=current(),d=video.duration;
+      if(!d||!isFinite(d)||d<=0)return;
+      var t=video.currentTime||0;
+      if(e.key==="ArrowRight"){e.preventDefault();video.currentTime=Math.min(d,t+1);draw();}
+      else if(e.key==="ArrowLeft"){e.preventDefault();video.currentTime=Math.max(0,t-1);draw();}
+      else if(e.key==="Home"){e.preventDefault();video.currentTime=0;draw();}
+      else if(e.key==="End"){e.preventDefault();video.currentTime=d;draw();}
+    });
+    return function(){draw();var v=current();if(v&&!v.paused&&!v.ended&&!document.hidden)start();};
+  }
+  var drawStageScrub=wireScrub([stageActive,stageBuffer],document.getElementById("stage-scrub"),function(){return stageActive;});
+  stageToggle.addEventListener("click",function(){stagePaused=!stagePaused;syncStage();});
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){stageInView=e[0].isIntersecting;syncStage();},{threshold:.4}).observe(stageDevice||stageActive);
+  }else{stageInView=true;}
+
+  /* Mobile carousel (<= 900px) */
+  var mTrack=document.getElementById("m-track");
+  var mDotsWrap=document.getElementById("m-dots");
+  var mCards=mTrack?Array.prototype.slice.call(mTrack.querySelectorAll("[data-m-film]")):[];
+  var mDots=mCards.map(function(card,i){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="m-dot";
+    b.setAttribute("aria-label","Przejdź do funkcji "+(i+1));
+    b.addEventListener("click",function(){
+      var target=card.offsetLeft-(mTrack.clientWidth-card.clientWidth)/2;
+      mTrack.scrollTo({left:Math.max(0,target),behavior:"smooth"});
+    });
+    mDotsWrap.appendChild(b);
+    return b;
+  });
+  function syncDots(){
+    if(!mTrack||!mCards.length)return;
+    var center=mTrack.scrollLeft+mTrack.clientWidth/2;
+    var best=0,bestDist=Infinity;
+    for(var i=0;i<mCards.length;i++){
+      var c=mCards[i];
+      var d=Math.abs((c.offsetLeft+c.clientWidth/2)-center);
+      if(d<bestDist){bestDist=d;best=i;}
+    }
+    mDots.forEach(function(dot,i){dot.setAttribute("aria-current",i===best?"true":"false");});
+  }
+  if(mTrack){
+    mTrack.addEventListener("scroll",syncDots,{passive:true});
+    window.addEventListener("resize",syncDots);
+    syncDots();
+  }
+  var mPlayers=mCards.map(function(card){
+    var p={video:card.querySelector("video"),toggle:card.querySelector(".film-toggle"),inViewport:false,inTrack:false,paused:reduce};
+    p.look=function(keepTime){
+      if(!isMobile())return;
+      var v=p.video,t=theme(),base=v.getAttribute("data-src");
+      if(v.getAttribute("data-look")===t)return;
+      var at=keepTime?(v.currentTime||0):0;
+      v.setAttribute("data-look",t);
+      v.poster=base+"-"+t+".jpg";
+      v.src=base+"-"+t+"."+ext;
+      if(at>0)v.addEventListener("loadedmetadata",function(){try{v.currentTime=at;}catch(e){}},{once:true});
+    };
+    p.sync=function(){
+      var v=p.video;
+      if(isMobile()&&p.inViewport&&p.inTrack&&!p.paused&&!document.hidden){
+        p.look(false);
+        v.preload="auto";
+        var r=v.play();
+        if(r&&r.catch)r.catch(function(){});
+      }else if(!v.paused){v.pause();}
+      p.toggle.classList.toggle("is-paused",p.paused);
+      p.toggle.setAttribute("aria-label",p.paused?"Odtwórz film":"Wstrzymaj film");
+    };
+    p.toggle.addEventListener("click",function(){p.paused=!p.paused;p.sync();});
+    wireScrub(p.video,card.querySelector(".film-scrub"));
+    if("IntersectionObserver" in window){
+      var dev=card.querySelector(".device");
+      new IntersectionObserver(function(e){p.inViewport=e[0].isIntersecting;p.sync();},{threshold:.4}).observe(dev);
+      new IntersectionObserver(function(e){p.inTrack=e[0].isIntersecting;p.sync();},{root:mTrack,threshold:.6}).observe(dev);
+    }else{p.inViewport=true;p.inTrack=true;}
+    return p;
+  });
+
+  function syncAll(keepTime){
+    loadStage(keepTime);
+    syncStage();
+    mPlayers.forEach(function(p){p.look(keepTime);p.sync();});
+  }
+  document.addEventListener("visibilitychange",function(){syncAll(false);});
+  window.addEventListener("resize",lockTabListHeight);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lockTabListHeight);
+  if(mobileMq){
+    var onMode=function(){syncAll(false);syncDots();lockTabListHeight();};
+    if(mobileMq.addEventListener)mobileMq.addEventListener("change",onMode);
+    else if(mobileMq.addListener)mobileMq.addListener(onMode);
+  }
+  new MutationObserver(function(){syncAll(true);})
+    .observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  lockTabListHeight();
+  syncAll(false);
+})();
+
+(function(){
+  var picks=document.querySelectorAll("[data-pick-theme]");
+  if(!picks.length)return;
+  function sync(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    for(var i=0;i<picks.length;i++){
+      var want=picks[i].getAttribute("data-pick-theme");
+      picks[i].setAttribute("aria-pressed",(want==="dark")===dark?"true":"false");
+    }
+  }
+  for(var i=0;i<picks.length;i++){
+    picks[i].addEventListener("click",function(){
+      var want=this.getAttribute("data-pick-theme");
+      var opt=document.querySelector('.theme-opt[data-theme-value="'+want+'"]');
+      if(opt)opt.click();
+    });
+  }
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  sync();
 })();
 
 (function(){
