@@ -142,7 +142,9 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .hero h1 em{font-style:normal;color:var(--accent)}
 
 /* store badges */
-.stores{display:flex;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.stores-wrap{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.store-note{margin:0;font-size:13px;line-height:1.45;color:var(--text-2)}
 .store-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:7px 16px;border-radius:12px;background:#11131a;color:#fff;border:1px solid rgba(17,19,26,.12);box-shadow:0 1px 2px rgba(16,24,40,.08),0 4px 12px -4px rgba(16,24,40,.18);text-decoration:none;transition:background-color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1),box-shadow .2s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1)}
 .store-btn:hover{background:#1d212e;border-color:rgba(255,255,255,.18);box-shadow:0 8px 20px -6px rgba(16,24,40,.28)}
 .store-btn:active{transform:scale(.98);box-shadow:0 2px 6px -2px rgba(16,24,40,.2)}
@@ -239,6 +241,9 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .device video.is-back{opacity:0;pointer-events:none;z-index:1;transition:none}
 .device video.is-under{opacity:1;pointer-events:none;z-index:1;transition:none}
 .device video.is-front{opacity:1;z-index:2}
+/* Theme swap: the incoming film loads under the visible one (is-under) and the outgoing film fades out above it (is-leaving).
+   iOS WebKit can draw a just-loaded video layer at the wrong size for a frame, even at opacity 0; underneath, that frame stays covered. */
+.device video.is-leaving{opacity:0;pointer-events:none;z-index:3}
 .film-controls{position:relative;z-index:2;width:min(280px,72vw);display:flex;align-items:center;gap:12px}
 .film-toggle{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text-2);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;transition:color .2s,transform .15s}
 .film-toggle:hover{color:var(--text)}
@@ -382,15 +387,18 @@ footer p{margin:6px 0;max-width:70em}
         <a class="btn btn-primary" href="#funkcje">Zobacz, jak działa
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg>
         </a>
-        <div class="stores">
-          <a class="store-btn" href="#app-store" data-store="App Store" aria-label="Pobierz w App Store">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            <span class="txt"><span class="sub">Pobierz w</span><span class="name">App Store</span></span>
-          </a>
-          <a class="store-btn" href="#google-play" data-store="Google Play" aria-label="Pobierz z Google Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gp-icon"><path d="M4.7 2.2 20.2 10.9c1 .5 1 1.7 0 2.2L4.7 21.8c-.9.5-1.7-.1-1.7-1.1V3.3c0-1 .8-1.6 1.7-1.1z"/></clipPath></defs><g clip-path="url(#gp-icon)"><path fill="#4285F4" d="M2 .7 13.3 12 2 23.3z"/><path fill="#34A853" d="M2 .7h16v6.6L13.3 12z"/><path fill="#EA4335" d="M2 23.3 13.3 12 18 16.7v6.6z"/><path fill="#FBBC04" d="M13.3 12 18 7.3 22 12l-4 4.7z"/></g></svg>
-            <span class="txt"><span class="sub">Pobierz z</span><span class="name">Google Play</span></span>
-          </a>
+        <div class="stores-wrap">
+          <div class="stores">
+            <a class="store-btn" href="https://testflight.apple.com/join/wUJYHQrJ" target="_blank" rel="noopener noreferrer" aria-label="Testuj na iPhone w TestFlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tf-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3EC5FF"/><stop offset="100%" stop-color="#1A6EFF"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="5.2" fill="url(#tf-bg)"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".9"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/><g fill="#fff" transform="rotate(-15 12 12)"><path d="M12 12C10.5 9.6 10.6 5.4 12 4.6c1.4.8 1.5 5 0 7.4z"/><path d="M12 12C10.5 9.6 10.6 5.4 12 4.6c1.4.8 1.5 5 0 7.4z" transform="rotate(120 12 12)"/><path d="M12 12C10.5 9.6 10.6 5.4 12 4.6c1.4.8 1.5 5 0 7.4z" transform="rotate(240 12 12)"/></g><circle cx="12" cy="12" r="1.45" fill="#fff"/><circle cx="12" cy="12" r=".55" fill="#1E78FF"/></svg>
+              <span class="txt"><span class="sub">Testuj w</span><span class="name">TestFlight</span></span>
+            </a>
+            <a class="store-btn" href="#google-play" data-store="Google Play" aria-label="Pobierz z Google Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gp-icon"><path d="M4.7 2.2 20.2 10.9c1 .5 1 1.7 0 2.2L4.7 21.8c-.9.5-1.7-.1-1.7-1.1V3.3c0-1 .8-1.6 1.7-1.1z"/></clipPath></defs><g clip-path="url(#gp-icon)"><path fill="#4285F4" d="M2 .7 13.3 12 2 23.3z"/><path fill="#34A853" d="M2 .7h16v6.6L13.3 12z"/><path fill="#EA4335" d="M2 23.3 13.3 12 18 16.7v6.6z"/><path fill="#FBBC04" d="M13.3 12 18 7.3 22 12l-4 4.7z"/></g></svg>
+              <span class="txt"><span class="sub">Pobierz z</span><span class="name">Google Play</span></span>
+            </a>
+          </div>
+          <p class="store-note">Wersja testowa na iPhone’a wymaga bezpłatnej aplikacji TestFlight od Apple.</p>
         </div>
       </div>
     </div>
@@ -762,7 +770,7 @@ footer p{margin:6px 0;max-width:70em}
     <details><summary>Czy moje hasło jest bezpieczne?</summary><p>Hasło trafia tylko do pęku kluczy iOS na Twoim telefonie i jest wysyłane wyłącznie do Librusa podczas logowania. Autor aplikacji nie ma do niego dostępu.</p></details>
     <details><summary>Czy muszę odinstalować aplikację Librus?</summary><p>Nie. Obie aplikacje mogą działać obok siebie. Część funkcji, np. własne wydarzenia w kalendarzu czy natychmiastowe powiadomienia, znajdziesz tylko w aplikacji Librus.</p></details>
     <details><summary>Mam dwoje dzieci w szkole. Czy to zadziała?</summary><p>Tak. Dodajesz każde dziecko jego loginem do Synergii i przełączasz się między nimi jednym dotknięciem.</p></details>
-    <details><summary>Czy będzie wersja na Androida?</summary><p>Jest w planach. Najpierw pojawi się wersja na iPhone’a.</p></details>
+    <details><summary>Czy będzie wersja na Androida?</summary><p>Jest w planach. Wersja na iPhone’a jest już dostępna w otwartych testach (TestFlight).</p></details>
   </div>
 </section>
 
@@ -799,7 +807,7 @@ footer p{margin:6px 0;max-width:70em}
 <dialog id="store-modal" class="modal" aria-labelledby="store-modal-title">
   <img class="modal-icon" src="icon.png" alt="">
   <h3 id="store-modal-title">Wkrótce w sklepie</h3>
-  <p>Piórnik nie jest jeszcze dostępny do pobrania. Pracujemy nad publikacją — damy znać, gdy tylko aplikacja pojawi się w sklepie.</p>
+  <p>Wersja na Androida nie jest jeszcze dostępna. Pracujemy nad nią — na iPhone’a możesz już przetestować Piórnika w TestFlight.</p>
   <div class="modal-actions">
     <button type="button" class="btn btn-primary" data-close>OK</button>
   </div>
@@ -970,6 +978,8 @@ footer p{margin:6px 0;max-width:70em}
     incoming.removeAttribute("poster");
     incoming.preload="auto";
     incoming.src=stageBase+"-"+t+"."+ext;
+    incoming.classList.remove("is-back","is-front","is-leaving");
+    incoming.classList.add("is-under");
     var committed=false;
     function commit(){
       if(committed||token!==stageSwitchId)return;
@@ -977,17 +987,17 @@ footer p{margin:6px 0;max-width:70em}
       incoming.setAttribute("aria-label",stageLabel);
       incoming.removeAttribute("aria-hidden");
       outgoing.setAttribute("aria-hidden","true");
-      outgoing.classList.remove("is-front","is-back");
-      outgoing.classList.add("is-under");
-      incoming.classList.remove("is-back","is-under");
+      outgoing.classList.remove("is-front","is-back","is-under");
+      outgoing.classList.add("is-leaving");
+      incoming.classList.remove("is-back","is-under","is-leaving");
       incoming.classList.add("is-front");
       stageActive=incoming;
       stageBuffer=outgoing;
       stageRevealed=true;
       drawStageScrub();
       setTimeout(function(){
-        if(outgoing===stageBuffer){
-          outgoing.classList.remove("is-under","is-front");
+        if(token===stageSwitchId){
+          outgoing.classList.remove("is-leaving","is-under","is-front");
           outgoing.classList.add("is-back");
           if(!outgoing.paused)outgoing.pause();
         }
@@ -1254,6 +1264,8 @@ footer p{margin:6px 0;max-width:70em}
       incoming.setAttribute("data-loaded",key);
       incoming.preload="auto";
       incoming.src=base+"-"+t+"."+ext;
+      incoming.classList.remove("is-back","is-front","is-leaving");
+      incoming.classList.add("is-under");
       var committed=false;
       function commit(){
         if(committed||token!==p.switchId)return;
@@ -1261,17 +1273,17 @@ footer p{margin:6px 0;max-width:70em}
         incoming.setAttribute("aria-label",label);
         incoming.removeAttribute("aria-hidden");
         outgoing.setAttribute("aria-hidden","true");
-        outgoing.classList.remove("is-front","is-back");
-        outgoing.classList.add("is-under");
-        incoming.classList.remove("is-back","is-under");
+        outgoing.classList.remove("is-front","is-back","is-under");
+        outgoing.classList.add("is-leaving");
+        incoming.classList.remove("is-back","is-under","is-leaving");
         incoming.classList.add("is-front");
         p.active=incoming;
         p.buffer=outgoing;
         p.revealed=true;
         p.drawScrub();
         setTimeout(function(){
-          if(outgoing===p.buffer){
-            outgoing.classList.remove("is-under","is-front");
+          if(token===p.switchId){
+            outgoing.classList.remove("is-leaving","is-under","is-front");
             outgoing.classList.add("is-back");
             if(!outgoing.paused)outgoing.pause();
           }
