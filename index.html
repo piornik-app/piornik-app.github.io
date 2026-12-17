@@ -170,7 +170,9 @@ h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
 .phone-col::before{content:"";position:absolute;inset:8% -10% 0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 26%,transparent),transparent);filter:blur(32px);z-index:0;pointer-events:none}
 .duet-phones{position:relative;z-index:1;width:min(380px,86vw);aspect-ratio:400/490;flex:none}
 @media (min-width:901px){.duet-phones{width:clamp(310px,calc((100svh - 156px) * 400 / 490),440px)}}
-.duet-slot{position:absolute;width:58%;aspect-ratio:659/1358;pointer-events:none;transition:transform .34s cubic-bezier(.22,1,.36,1),filter .34s ease}
+/* will-change: each phone gets its own compositor layer, so the rotate/scale transition never repaints the page
+   behind it (Chrome on Linux left stale fragments of the light phone there). */
+.duet-slot{position:absolute;width:58%;aspect-ratio:659/1358;pointer-events:none;will-change:transform;transition:transform .34s cubic-bezier(.22,1,.36,1),filter .34s ease}
 .duet-phone{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;border-radius:18.2% / 8.8%;clip-path:inset(0 round 18.2% / 8.8%);outline:none;-webkit-tap-highlight-color:transparent}
 .duet-phone img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 .duet-slot:has(.duet-phone:focus-visible){filter:drop-shadow(0 0 0 3px var(--accent)) drop-shadow(0 24px 32px rgba(16,24,40,.28))}
@@ -398,7 +400,7 @@ footer p{margin:6px 0;max-width:70em}
               <span class="txt"><span class="sub">Pobierz z</span><span class="name">Google Play</span></span>
             </a>
           </div>
-          <p class="store-note">Wersja testowa na iPhone’a wymaga bezpłatnej aplikacji TestFlight od Apple.</p>
+          <p class="store-note">Wersja testowa na iPhone’a wymaga bezpłatnej aplikacji TestFlight od Apple. Zainstaluj TestFlight, potem wróć tutaj i stuknij przycisk jeszcze raz. Kod zaproszenia nie jest potrzebny.</p>
         </div>
       </div>
     </div>
